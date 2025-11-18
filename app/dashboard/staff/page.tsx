@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Users, Plus, X, Edit, Trash2 } from 'lucide-react';
+import { Plus, X, Edit, Trash2 } from 'lucide-react';
 
 // --- TYPE DEFINITIONS ---
 type StaffRole = 'Manager' | 'Cashier' | 'Chef' | 'Waiter' | 'Cleaner';

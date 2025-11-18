@@ -42,7 +42,7 @@ const DUMMY_ORDER_DATA = {
 // ------------------------------------------
 
 export default function Page() {
-    const [data, setData] = useState<any | null>(null);
+    const [data, setData] = useState<unknown | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
@@ -50,7 +50,7 @@ export default function Page() {
     const handleApiCall = async (
         url: string,
         method: "GET" | "POST",
-        body?: any
+        body?: Record<string, unknown>
     ) => {
         setLoading(true);
         setError(null);
@@ -69,10 +69,15 @@ export default function Page() {
             }
 
             setData(response.data);
-        } catch (err: any) {
+        } catch (err: unknown) {
             // Axios errors often have the response data in err.response.data
-            const errorMessage = err.response?.data?.message || err.message;
-            setError(errorMessage ?? "Unknown error occurred");
+            let errorMessage = "Unknown error occurred";
+            if (axios.isAxiosError(err)) {
+                errorMessage = err.response?.data?.message || err.message;
+            } else if (err instanceof Error) {
+                errorMessage = err.message;
+            }
+            setError(errorMessage);
         } finally {
             setLoading(false);
         }
@@ -187,7 +192,7 @@ export default function Page() {
                     <h2 className="text-sm font-medium text-gray-700">API Response</h2>
 
                     <div className="min-h-[120px] max-h-80 overflow-auto rounded-md border border-gray-100 bg-gray-50 p-4 font-mono">
-                        {loading && (
+                        {loading ? (
                             <div className="flex items-center gap-2 text-sm text-gray-600">
                                 <svg className="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none">
                                     <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" strokeOpacity="0.2" />
@@ -195,21 +200,15 @@ export default function Page() {
                                 </svg>
                                 Loading...
                             </div>
-                        )}
-
-                        {!loading && error && (
+                        ) : error ? (
                             <div className="text-sm text-red-600">
                                 <span className="font-bold">Error:</span> {error}
                             </div>
-                        )}
-
-                        {!loading && !error && data && (
+                        ) : data ? (
                             <pre className="text-xs text-gray-800 whitespace-pre-wrap">
                                 {JSON.stringify(data, null, 2)}
                             </pre>
-                        )}
-
-                        {!loading && !error && !data && (
+                        ) : (
                             <div className="text-sm text-gray-500">No response yet. Click a button to call an API endpoint.</div>
                         )}
                     </div>

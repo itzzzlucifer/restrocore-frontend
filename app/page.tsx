@@ -14,7 +14,7 @@ import {
   X,
 } from "lucide-react";
 import type { NextPage } from "next";
-import Head from "next/head";
+
 
 // In Next.js App Router, Head is replaced by the Metadata API.
 // You would typically export this from the page.tsx file.
@@ -106,7 +106,7 @@ const TestimonialCard = ({
   title: string;
 }) => (
   <div className="bg-slate-800 p-8 rounded-xl shadow-lg">
-    <p className="text-slate-300 italic">"{quote}"</p>
+    <p className="text-slate-300 italic">&quot;{quote}&quot;</p>
     <div className="mt-4 flex items-center">
       {/* Placeholder for an image */}
       <div className="w-12 h-12 bg-slate-700 rounded-full mr-4"></div>
@@ -316,7 +316,7 @@ const HomePage: NextPage = () => {
             <div className="container mx-auto px-6">
               <div className="text-center max-w-2xl mx-auto">
                 <h2 className="text-3xl md:text-4xl font-bold text-white">
-                  Don't Just Take Our Word For It
+                  Don&apos;t Just Take Our Word For It
                 </h2>
                 <p className="mt-4 text-slate-400">
                   See how restaurant owners across Nepal have transformed their
@@ -346,7 +346,7 @@ const HomePage: NextPage = () => {
                   Simple, Transparent Pricing
                 </h2>
                 <p className="mt-4 text-slate-400">
-                  Choose a plan that fits your restaurant's size and needs. No
+                  Choose a plan that fits your restaurant&apos;s size and needs. No
                   hidden fees. No long-term contracts.
                 </p>
               </div>
@@ -396,7 +396,7 @@ const HomePage: NextPage = () => {
           <section id="contact" className="py-20 text-center">
             <div className="container mx-auto px-6">
               <h2 className="text-4xl md:text-5xl font-extrabold text-white">
-                Ready to Boost Your Restaurant's Efficiency?
+                Ready to Boost Your Restaurant&apos;s Efficiency?
               </h2>
               <p className="mt-6 text-lg md:text-xl text-slate-300 max-w-3xl mx-auto">
                 Join dozens of successful restaurants in Nepal who trust Restro
@@ -421,7 +421,7 @@ const HomePage: NextPage = () => {
                   <span className="text-cyan-400">Restro</span> Core
                 </h3>
                 <p className="mt-2 text-slate-400 text-sm">
-                  The modern operating system for Nepal's restaurants.
+                  The modern operating system for Nepal&apos;s restaurants.
                 </p>
                 <div className="mt-4 flex space-x-4">{/* Social links */}</div>
               </div>

@@ -9,33 +9,19 @@ import {
   CartesianGrid,
   Tooltip,
   ResponsiveContainer,
-  BarChart,
-  Bar,
   PieChart,
   Pie,
   Cell,
-  AreaChart,
-  Area,
 } from "recharts";
 import {
   DollarSign,
   Receipt,
   TrendingUp,
-  TrendingDown,
-  CreditCard,
-  Building,
-  Users,
-  Package,
   Target,
-  AlertTriangle,
   Calculator,
-  Banknote,
-  Wallet,
   ArrowUp,
   ArrowDown,
-  Info,
   Briefcase,
-  ShoppingCart,
   Zap,
   Coins,
   Scale,
@@ -146,7 +132,7 @@ const financialData = {
       { name: "Subscriptions", value: 4450, percentage: 9.7 },
     ],
     // Analysis
-    analysis: `Today's performance is strong with a net income of रू ${10250}, driven by robust product sales. Operating expenses are well-managed, with salaries being the largest component. The gross margin of 61.2% indicates healthy pricing and cost of goods management.`,
+    analysis: `Today\u2019s performance is strong with a net income of रू ${10250}, driven by robust product sales. Operating expenses are well-managed, with salaries being the largest component. The gross margin of 61.2% indicates healthy pricing and cost of goods management.`,
   },
 
   week: {
@@ -407,18 +393,7 @@ const StatCard = ({
   );
 };
 
-const SectionHeader = ({
-  title,
-  subtitle,
-}: {
-  title: string;
-  subtitle?: string;
-}) => (
-  <div className="mb-6">
-    <h2 className="text-2xl font-bold text-white">{title}</h2>
-    {subtitle && <p className="text-slate-400 mt-1">{subtitle}</p>}
-  </div>
-);
+
 
 const InfoCard = ({
   title,
@@ -433,25 +408,25 @@ const InfoCard = ({
   </div>
 );
 
+type ActiveTab = "overview" | "statements" | "ratios" | "analysis";
+
 export default function FinancialsPage() {
   const [timePeriod, setTimePeriod] =
     useState<keyof typeof financialData>("today");
-  const [activeTab, setActiveTab] = useState<
-    "overview" | "statements" | "ratios" | "analysis"
-  >("overview");
+  const [activeTab, setActiveTab] = useState<ActiveTab>("overview");
   const currentData = financialData[timePeriod];
 
   const renderCustomTooltip = (
-    active: any,
-    payload: any,
-    label: any,
+    active: boolean | undefined,
+    payload: { name: string; value: number; color: string }[] | undefined,
+    label: string | number | undefined,
     currency = true
   ) => {
     if (active && payload && payload.length) {
       return (
         <div className="bg-slate-700 p-3 rounded-lg shadow-lg border border-slate-600">
           <p className="text-slate-300">{label}</p>
-          {payload.map((entry: any, index: number) => (
+          {payload.map((entry, index: number) => (
             <p
               key={index}
               style={{ color: entry.color }}
@@ -508,7 +483,7 @@ export default function FinancialsPage() {
         ].map((tab) => (
           <button
             key={tab.key}
-            onClick={() => setActiveTab(tab.key as any)}
+            onClick={() => setActiveTab(tab.key as ActiveTab)}
             className={`px-4 py-2 rounded-md transition flex-1 ${
               activeTab === tab.key
                 ? "bg-cyan-500 text-white font-semibold"
@@ -565,7 +540,7 @@ export default function FinancialsPage() {
                       content={(props) =>
                         renderCustomTooltip(
                           props.active,
-                          props.payload,
+                          props.payload as { name: string; value: number; color: string }[] | undefined,
                           props.label
                         )
                       }
@@ -604,7 +579,7 @@ export default function FinancialsPage() {
                       dataKey="value"
                       label={({ name, value }) =>
                         `${name}: ${(
-                          (value / currentData.operatingExpenses.total) *
+                          (value as number / currentData.operatingExpenses.total) *
                           100
                         ).toFixed(1)}%`
                       }
@@ -827,7 +802,7 @@ export default function FinancialsPage() {
                     </div>
 
                     <div className="flex justify-between font-semibold mt-3">
-                      <span className="text-slate-200">Owner's Equity</span>
+                      <span className="text-slate-200">Owner&apos;s Equity</span>
                       <span className="text-green-400">
                         रू {currentData.equity.toLocaleString()}
                       </span>

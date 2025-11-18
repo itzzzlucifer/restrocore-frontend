@@ -27,7 +27,7 @@ const LoginPage: NextPage = () => {
             } else {
                 setError("Invalid email or password. Please try again.");
             }
-        } catch (err) {
+        } catch {
             setError("An unexpected error occurred during login.");
         } finally {
             setLoading(false);
@@ -43,7 +43,7 @@ const LoginPage: NextPage = () => {
                     <h1 className="text-4xl font-extrabold text-white">
                         Welcome to <span className="text-cyan-400">Restro</span> Core
                     </h1>
-                    <p className="mt-3 text-slate-400">Sign in to manage your restaurant's operations.</p>
+                    <p className="mt-3 text-slate-400">Sign in to manage your restaurant&apos;s operations.</p>
                 </div>
 
                 <form onSubmit={handleSubmit} className="space-y-6">

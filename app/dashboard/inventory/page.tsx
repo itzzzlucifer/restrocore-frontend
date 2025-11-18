@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { Package, Plus, X, Edit, Trash2, Search, AlertTriangle } from 'lucide-react';
+import { Plus, X, Edit, Trash2, Search, AlertTriangle } from 'lucide-react';
 
 // --- TYPE DEFINITIONS ---
 type InventoryCategory = 'Produce' | 'Meat' | 'Dairy' | 'Dry Goods' | 'Beverages' | 'Spices' | 'Cleaning';

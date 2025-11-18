@@ -216,7 +216,7 @@ const UserManagementView: React.FC<{
     showNewUserModal: boolean;
     setShowNewUserModal: React.Dispatch<React.SetStateAction<boolean>>;
     newUserForm: { username: string; email: string; password: string; role: 'employee' | 'manager' | 'admin' };
-    setNewUserForm: React.Dispatch<React.SetStateAction<any>>;
+    setNewUserForm: React.Dispatch<React.SetStateAction<UserModalProps['newUserForm']>>;
     handleCreateUser: (e: React.FormEvent) => void;
     handleChangeUserRole: (id: string, newRole: StaffUser['role']) => void;
     handleDeleteUser: (id: string) => void;
@@ -308,7 +308,7 @@ const MenuManagementView: React.FC<{
     showNewMenuModal: boolean;
     setShowNewMenuModal: React.Dispatch<React.SetStateAction<boolean>>;
     newMenuForm: { name: string; description: string; price: number; category: string; isAvailable: boolean };
-    setNewMenuForm: React.Dispatch<React.SetStateAction<any>>;
+    setNewMenuForm: React.Dispatch<React.SetStateAction<MenuModalProps['newMenuForm']>>;
     handleCreateMenuItem: (e: React.FormEvent) => void;
     editingMenuItem: MenuItem | null;
     setEditingMenuItem: React.Dispatch<React.SetStateAction<MenuItem | null>>;

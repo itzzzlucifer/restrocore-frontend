@@ -195,7 +195,7 @@ export default function DashboardPage() {
     <div>
       <h1 className="text-3xl font-bold text-white mb-2">Dashboard</h1>
       <p className="text-slate-400 mb-8">
-        Welcome back! Here's an overview of your restaurant today.
+        Welcome back! Here&apos;s an overview of your restaurant today.
       </p>
 
       {/* Stat Cards Grid */}

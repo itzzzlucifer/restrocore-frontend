@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import type { NextPage } from "next";
+import Image from "next/image";
 
 
 // In Next.js App Router, Head is replaced by the Metadata API.
@@ -233,7 +234,13 @@ const HomePage: NextPage = () => {
                 {/* Placeholder for a dashboard image */}
                 <div className="bg-slate-800 rounded-xl shadow-2xl p-4 border border-slate-700">
                   <div className="aspect-video bg-slate-700 rounded-lg flex items-center justify-center">
-                    <p className="text-slate-400">[Dashboard Preview]</p>
+                    <Image
+                      src="/dashboard2.png"
+                      alt="Dashboard Preview"
+                      width={800}
+                      height={450}
+                      className="rounded-lg"
+                    />
                   </div>
                 </div>
               </div>
